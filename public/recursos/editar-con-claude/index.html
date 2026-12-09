@@ -443,8 +443,12 @@
     .kit-hero .lead{font-size:.98rem}
   }
 
-  .vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;display:none;background:#000}
-  .vplayer.playing video{display:block}
+  .vplayer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;background:#000;cursor:pointer}
+  .vplayer::after{display:none}
+  .vsound{position:absolute;z-index:3;right:14px;bottom:14px;display:flex;align-items:center;gap:.45rem;padding:.55rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(10,10,10,.6);backdrop-filter:blur(8px);color:#fff;font:600 .8rem var(--sans);cursor:pointer}
+  .vsound svg{width:18px;height:18px}
+  .vsound .on{display:none}.vplayer.sound .vsound .on{display:inline}.vplayer.sound .vsound .off{display:none}
   .vplayer .play{cursor:pointer;border:0}
   .gate [hidden]{display:none!important}
   .gate .pill[disabled]{opacity:.6;cursor:wait}
@@ -479,10 +483,10 @@
 
 <div class="kit-main">
   <div class="vplayer" id="vplayer">
-    <span class="work-tag" style="top:16px;left:16px">Video · 0:57</span>
-    <button class="play" id="vplay" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></button>
-    <div class="vcap"><b>Los 5 programas para editar con Claude</b><span>El video que te trajo aquí</span></div>
-    <video id="kitVideo" src="/img/recursos/kit-claude-video.mp4" poster="/img/recursos/kit-claude-poster.jpg" playsinline controls preload="none"></video>
+    
+    <button type="button" class="vsound" id="vsound" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="on" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Activar sonido</span></button>
+    
+    <video id="kitVideo" src="/img/recursos/kit-claude-video.mp4" poster="/img/recursos/kit-claude-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   </div>
 
   <form class="gate" id="kitForm" novalidate>
@@ -627,7 +631,11 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
   
   // Video
   const vp=document.getElementById('vplayer'), kv=document.getElementById('kitVideo');
-  document.getElementById('vplay').addEventListener('click',()=>{vp.classList.add('playing');kv.play().catch(()=>{})});
+  const vs=document.getElementById('vsound'), vsl=vs.querySelector('span');
+  kv.muted=true; kv.play().catch(()=>{});
+  const toggleSound=()=>{kv.muted=!kv.muted; if(!kv.muted){kv.currentTime=0;kv.play().catch(()=>{})}
+    vp.classList.toggle('sound',!kv.muted); vsl.textContent=kv.muted?'Activar sonido':'Silenciar'; vs.setAttribute('aria-label',vsl.textContent)};
+  vs.addEventListener('click',toggleSound); kv.addEventListener('click',toggleSound);
   // Formulario: guarda en el mismo Google Sheets que el formulario de /recursos
   const NOTIFY_ENDPOINT='https://script.google.com/macros/s/AKfycbxpQoV5sTzfH0BZwGScErhF97kgKmvlfWfd7iP_1fz-jVY3XZTP--mWBAzrXfel60OD/exec';
   const kf=document.getElementById('kitForm'), kErr=document.getElementById('kErr'), kBtn=document.getElementById('kBtn');
