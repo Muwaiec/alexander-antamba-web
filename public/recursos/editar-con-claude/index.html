@@ -385,6 +385,15 @@
   .dl div{flex:1}.dl b{display:block;font-size:.98rem}.dl span{font-size:.8rem;color:var(--muted)}
   .dl .pill{width:auto;margin:0}
   .dl a.pill.ghost{gap:.3rem}
+  .clase{margin-top:1.2rem;padding:1.3rem 1.2rem;border-radius:18px;background:linear-gradient(140deg,rgba(0,99,142,.28),rgba(0,74,107,.12));border:1px solid rgba(140,185,204,.35)}
+  .clase-tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--light);margin-bottom:.6rem}
+  .clase h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+  .clase h3 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--light);font-size:1.25rem}
+  .clase p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:.5rem 0 1rem}
+  .clase-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+  .clase-btns .pill{width:auto;margin:0;cursor:pointer}
+  .clase button.pill.ghost{background:transparent;color:var(--light)}
+  .clase #kClaseOk p{margin:.3rem 0 0}
   .dl .acts{flex:none;display:flex;gap:.4rem}
   .dl button.pill.ghost{background:transparent;color:var(--light)}
   .dl button.pill.ghost:hover{background:rgba(191,216,227,.1)}
@@ -560,6 +569,15 @@
         <li><a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener"><b>rembg</b><span>Recortar a la persona del fondo</span></a></li>
       </ul>
       <p class="nmodal-note">Abre el .zip y pega el prompt de arranque en Claude para empezar.</p>
+      <div class="clase" id="kClase">
+        <div id="kClaseAsk">
+          <div class="clase-tag">🎓 Estoy pensando en esto</div>
+          <h3>¿Te gustaría una clase donde te enseñe <em>todo sobre editar con Claude?</em></h3>
+          <p>Paso a paso, desde instalar todo hasta entregar un Reel editado con tu estilo. Si hay suficientes interesados, la armo.</p>
+          <div class="clase-btns"><button type="button" class="pill primary sm" id="kClaseSi">¡Sí, me interesa!</button><button type="button" class="pill ghost sm" id="kClaseNo">Ahora no</button></div>
+        </div>
+        <div id="kClaseOk" hidden><b>¡Anotado! 🙌</b><p>Te aviso por WhatsApp cuando abra la clase.</p></div>
+      </div>
     </div>
     <p class="mw-link">¿Prefieres que lo editemos nosotros? <a href="https://wa.me/593989533689?text=Hola%2C%20quiero%20que%20MUWAI%20edite%20mis%20videos" target="_blank" rel="noopener">Conoce MUWAI →</a></p>
   </form>
@@ -642,6 +660,17 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
   const kName=document.getElementById('kName'), kPhone=document.getElementById('kPhone'), kCode=document.getElementById('kCode'), kMail=document.getElementById('kMail');
   const showDone=n=>{document.getElementById('kitAsk').hidden=true;document.getElementById('kitDone').hidden=false;
     document.getElementById('kHello').textContent=n?'¡Listo, '+n+'!':'¡Listo!'};
+  const claseDone=msg=>{document.getElementById('kClaseAsk').hidden=true;const ok=document.getElementById('kClaseOk');ok.hidden=false;if(msg)ok.innerHTML=msg};
+  try{const cl=localStorage.getItem('kitClaudeClase'); if(cl==='si')claseDone(); else if(cl==='no')document.getElementById('kClase').hidden=true}catch(e){}
+  document.getElementById('kClaseSi').addEventListener('click',async ev=>{
+    let c=''; try{c=(JSON.parse(localStorage.getItem('kitClaude')||'{}').c)||''}catch(e){}
+    if(!c) c=document.getElementById('kContacto').value;
+    ev.target.disabled=true; ev.target.textContent='Enviando…';
+    try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({producto:'Interés clase Claude',tipo:'WhatsApp',contacto:c})});
+      try{localStorage.setItem('kitClaudeClase','si')}catch(e){} claseDone();}
+    catch(e){ev.target.disabled=false;ev.target.textContent='¡Sí, me interesa!'}
+  });
+  document.getElementById('kClaseNo').addEventListener('click',()=>{try{localStorage.setItem('kitClaudeClase','no')}catch(e){} document.getElementById('kClase').hidden=true});
   try{const s=JSON.parse(localStorage.getItem('kitClaude')||'null'); if(s) showDone(s.n)}catch(e){}
   kPhone.addEventListener('input',()=>{kErr.textContent='';document.getElementById('kWaField').classList.remove('bad')});
   kf.addEventListener('submit',async e=>{
@@ -654,7 +683,7 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
     document.getElementById('kContacto').value=[kCode.value+' '+d,kName.value.trim(),m].filter(Boolean).join(' · ');
     kBtn.disabled=true; kBtn.firstChild.textContent='Enviando… ';
     try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(kf))});
-      try{localStorage.setItem('kitClaude',JSON.stringify({n}))}catch(e){}
+      try{localStorage.setItem('kitClaude',JSON.stringify({n,c:document.getElementById('kContacto').value}))}catch(e){}
       showDone(n);}
     catch(err){kErr.textContent='No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.'}
     kBtn.disabled=false; kBtn.firstChild.textContent='Recibir el kit por WhatsApp ';
