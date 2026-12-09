@@ -574,6 +574,7 @@
           <div class="clase-tag">🎓 Estoy pensando en esto</div>
           <h3>¿Te gustaría una clase donde te enseñe <em>todo sobre editar con Claude?</em></h3>
           <p>Paso a paso, desde instalar todo hasta entregar un Reel editado con tu estilo. Si hay suficientes interesados, la armo.</p>
+          <div class="nfield" id="kClaseWa" hidden><span>Tu WhatsApp</span><div class="nphone"><select id="kClaseCode" aria-label="Código de país"></select><input id="kClasePhone" type="tel" inputmode="tel" placeholder="98 765 4321"></div><p class="nerr" id="kClaseErr"></p></div>
           <div class="clase-btns"><button type="button" class="pill primary sm" id="kClaseSi">¡Sí, me interesa!</button><button type="button" class="pill ghost sm" id="kClaseNo">Ahora no</button></div>
         </div>
         <div id="kClaseOk" hidden><b>¡Anotado! 🙌</b><p>Te aviso por WhatsApp cuando abra la clase.</p></div>
@@ -660,11 +661,18 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
   const kName=document.getElementById('kName'), kPhone=document.getElementById('kPhone'), kCode=document.getElementById('kCode'), kMail=document.getElementById('kMail');
   const showDone=n=>{document.getElementById('kitAsk').hidden=true;document.getElementById('kitDone').hidden=false;
     document.getElementById('kHello').textContent=n?'¡Listo, '+n+'!':'¡Listo!'};
+  const claseContact=()=>{let c='';try{c=(JSON.parse(localStorage.getItem('kitClaude')||'{}').c)||''}catch(e){}
+    return c||document.getElementById('kContacto').value};
+  document.getElementById('kClaseCode').innerHTML=kCode.innerHTML;
   const claseDone=msg=>{document.getElementById('kClaseAsk').hidden=true;const ok=document.getElementById('kClaseOk');ok.hidden=false;if(msg)ok.innerHTML=msg};
   try{const cl=localStorage.getItem('kitClaudeClase'); if(cl==='si')claseDone(); else if(cl==='no')document.getElementById('kClase').hidden=true}catch(e){}
   document.getElementById('kClaseSi').addEventListener('click',async ev=>{
-    let c=''; try{c=(JSON.parse(localStorage.getItem('kitClaude')||'{}').c)||''}catch(e){}
-    if(!c) c=document.getElementById('kContacto').value;
+    let c=claseContact();
+    if(!c){const w=document.getElementById('kClaseWa');
+      if(w.hidden){w.hidden=false;document.getElementById('kClasePhone').focus();return}
+      const d=document.getElementById('kClasePhone').value.replace(/\D/g,'').replace(/^0+/,'');
+      if(d.length<6||d.length>13){document.getElementById('kClaseErr').textContent='Escribe tu WhatsApp para avisarte.';return}
+      c='WhatsApp · '+document.getElementById('kClaseCode').value+' '+d;}
     ev.target.disabled=true; ev.target.textContent='Enviando…';
     try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({producto:'Interés clase Claude',tipo:'WhatsApp',contacto:c})});
       try{localStorage.setItem('kitClaudeClase','si')}catch(e){} claseDone();}
@@ -680,7 +688,7 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
     const m=kMail.value.trim();
     if(m && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){kErr.textContent='El correo no es válido (puedes dejarlo vacío).';kMail.focus();return}
     const n=kName.value.trim().split(' ')[0];
-    document.getElementById('kContacto').value=[kCode.value+' '+d,kName.value.trim(),m].filter(Boolean).join(' · ');
+    document.getElementById('kContacto').value=[kName.value.trim()||'WhatsApp',kCode.value+' '+d,m].filter(Boolean).join(' · ');
     kBtn.disabled=true; kBtn.firstChild.textContent='Enviando… ';
     try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(kf))});
       try{localStorage.setItem('kitClaude',JSON.stringify({n,c:document.getElementById('kContacto').value}))}catch(e){}

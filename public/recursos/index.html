@@ -575,7 +575,7 @@
   nf.addEventListener('submit',async e=>{
     e.preventDefault(); let contact;
     if(nMode==='mail'){const v=nMail.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ne.textContent='Escribe un correo válido.';return} contact=v;}
-    else{const d=nPhone.value.replace(/\D/g,'').replace(/^0+/,''); if(d.length<6||d.length>13){ne.textContent='Escribe tu número de WhatsApp sin el código de país.';return} contact=nCode.value+' '+d;}
+    else{const d=nPhone.value.replace(/\D/g,'').replace(/^0+/,''); if(d.length<6||d.length>13){ne.textContent='Escribe tu número de WhatsApp sin el código de país.';return} contact='WhatsApp · '+nCode.value+' '+d;}
     document.getElementById('notifyContact').value=contact; document.getElementById('notifyType').value=nMode==='mail'?'Correo':'WhatsApp';
     const btn=document.getElementById('notifyBtn'); btn.disabled=true; btn.textContent='Enviando…';
     try{ if(NOTIFY_ENDPOINT){await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(nf))})} nf.classList.add('done'); }
