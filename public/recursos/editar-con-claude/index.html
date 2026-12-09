@@ -506,6 +506,8 @@
       <input type="hidden" name="producto" value="Kit editar con Claude">
       <input type="hidden" name="tipo" value="WhatsApp">
       <input type="hidden" name="contacto" id="kContacto">
+      <input type="hidden" name="accion" value="registro">
+      <input type="hidden" name="whatsapp" id="kWa">
       <label class="nfield"><span>Tu nombre</span><input name="nombre" id="kName" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
       <div class="nfield" id="kWaField"><span>WhatsApp <b class="req">· obligatorio</b></span>
         <div class="nphone">
@@ -663,6 +665,11 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
     document.getElementById('kHello').textContent=n?'¡Listo, '+n+'!':'¡Listo!'};
   const claseContact=()=>{let c='';try{c=(JSON.parse(localStorage.getItem('kitClaude')||'{}').c)||''}catch(e){}
     return c||document.getElementById('kContacto').value};
+  const claseWa=()=>{let w='';try{w=(JSON.parse(localStorage.getItem('kitClaude')||'{}').w)||''}catch(e){}
+    if(!w){const m=(claseContact().match(/\+\d{1,4}\s?\d{6,13}/)||[''])[0]; w=m}
+    return w||document.getElementById('kWa').value};
+  const sendClase=(c,w,v)=>fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({accion:'clase',clase:v,whatsapp:w,
+    nombre:(JSON.parse(localStorage.getItem('kitClaude')||'{}').n)||'',producto:v==='si'?'Interés clase Claude':'Sin interés clase Claude',tipo:'WhatsApp',contacto:c})});
   document.getElementById('kClaseCode').innerHTML=kCode.innerHTML;
   const claseDone=msg=>{document.getElementById('kClaseAsk').hidden=true;const ok=document.getElementById('kClaseOk');ok.hidden=false;if(msg)ok.innerHTML=msg};
   try{const cl=localStorage.getItem('kitClaudeClase'); if(cl==='si')claseDone(); else if(cl==='no')document.getElementById('kClase').hidden=true}catch(e){}
@@ -673,12 +680,13 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
       const d=document.getElementById('kClasePhone').value.replace(/\D/g,'').replace(/^0+/,'');
       if(d.length<6||d.length>13){document.getElementById('kClaseErr').textContent='Escribe tu WhatsApp para avisarte.';return}
       c='WhatsApp · '+document.getElementById('kClaseCode').value+' '+d;}
+    const w=claseWa()||(c.match(/\+\d{1,4}\s?\d{6,13}/)||[''])[0];
     ev.target.disabled=true; ev.target.textContent='Enviando…';
-    try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams({producto:'Interés clase Claude',tipo:'WhatsApp',contacto:c})});
+    try{await sendClase(c,w,'si');
       try{localStorage.setItem('kitClaudeClase','si')}catch(e){} claseDone();}
     catch(e){ev.target.disabled=false;ev.target.textContent='¡Sí, me interesa!'}
   });
-  document.getElementById('kClaseNo').addEventListener('click',()=>{try{localStorage.setItem('kitClaudeClase','no')}catch(e){} document.getElementById('kClase').hidden=true});
+  document.getElementById('kClaseNo').addEventListener('click',()=>{const c=claseContact(),w=claseWa(); if(w)sendClase(c,w,'no').catch(()=>{}); try{localStorage.setItem('kitClaudeClase','no')}catch(e){} document.getElementById('kClase').hidden=true});
   try{const s=JSON.parse(localStorage.getItem('kitClaude')||'null'); if(s) showDone(s.n)}catch(e){}
   kPhone.addEventListener('input',()=>{kErr.textContent='';document.getElementById('kWaField').classList.remove('bad')});
   kf.addEventListener('submit',async e=>{
@@ -688,10 +696,11 @@ Al final dame una lista corta de lo que quedó instalado y de lo que yo tengo qu
     const m=kMail.value.trim();
     if(m && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){kErr.textContent='El correo no es válido (puedes dejarlo vacío).';kMail.focus();return}
     const n=kName.value.trim().split(' ')[0];
+    document.getElementById('kWa').value=kCode.value+' '+d;
     document.getElementById('kContacto').value=[kName.value.trim()||'WhatsApp',kCode.value+' '+d,m].filter(Boolean).join(' · ');
     kBtn.disabled=true; kBtn.firstChild.textContent='Enviando… ';
     try{await fetch(NOTIFY_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(kf))});
-      try{localStorage.setItem('kitClaude',JSON.stringify({n,c:document.getElementById('kContacto').value}))}catch(e){}
+      try{localStorage.setItem('kitClaude',JSON.stringify({n,c:document.getElementById('kContacto').value,w:document.getElementById('kWa').value}))}catch(e){}
       showDone(n);}
     catch(err){kErr.textContent='No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.'}
     kBtn.disabled=false; kBtn.firstChild.textContent='Recibir el kit por WhatsApp ';
