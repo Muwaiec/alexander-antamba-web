@@ -384,6 +384,11 @@
   .dl i{flex:0 0 42px;height:42px;border-radius:12px;background:rgba(0,99,142,.3);display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:700;color:var(--light)}
   .dl div{flex:1}.dl b{display:block;font-size:.98rem}.dl span{font-size:.8rem;color:var(--muted)}
   .dl .pill{width:auto;margin:0}
+  .dl a.pill.ghost{gap:.3rem}
+  .dl .acts{flex:none;display:flex;gap:.4rem}
+  .dl button.pill.ghost{background:transparent;color:var(--light)}
+  .dl button.pill.ghost:hover{background:rgba(191,216,227,.1)}
+  @media (max-width:520px){.dl{flex-wrap:wrap}.dl .acts{width:100%;padding-left:calc(42px + .9rem)}.dl .acts .pill{flex:1;justify-content:center}}
   .okbox{display:flex;gap:.8rem;align-items:center;padding:1rem 1.1rem;border-radius:16px;background:rgba(79,209,139,.12);border:1px solid rgba(79,209,139,.35);margin-bottom:1.1rem;font-size:.92rem}
   .okbox i{width:28px;height:28px;border-radius:50%;background:#4fd18b;color:#0a0a0a;display:grid;place-items:center;font-style:normal;font-weight:800}
   .inc{width:min(1120px,calc(100% - 32px));margin:6rem auto 0}
@@ -541,7 +546,7 @@
       <div class="okbox"><i>✓</i><div><b id="kHello">¡Listo!</b><br><span style="color:var(--muted)">Tu número quedó registrado.</span></div></div>
       <h2>Tu kit <em>está listo</em></h2>
       <div class="dl"><i>ZIP</i><div><b>Kit completo</b><span>Skill + prompt + links · 6 KB</span></div><a class="pill primary sm" href="/descargas/kit-editar-con-claude.zip" download aria-label="Descargar kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a></div>
-      <div class="dl"><i>MD</i><div><b>Prompt de arranque</b><span>Cópialo y pégalo en Claude</span></div><button type="button" class="pill ghost sm" id="kCopy">Copiar</button></div>
+      <div class="dl"><i>MD</i><div><b>Prompt de arranque</b><span>Cópialo o descárgalo en .md</span></div><div class="acts"><button type="button" class="pill ghost sm" id="kCopy">Copiar</button><a class="pill ghost sm" href="/descargas/prompt-de-arranque.md" download aria-label="Descargar prompt de arranque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>.md</a></div></div>
       <div class="dl"><i>5</i><div><b>Los 5 programas</b><span>Remotion · FFmpeg · faster-whisper · Python · rembg</span></div><button type="button" class="pill ghost sm" id="kProgBtn">Ver</button></div>
       <ul class="progs" id="kProgs" hidden>
         <li><a href="https://www.remotion.dev/docs/ai/skills" target="_blank" rel="noopener"><b>Remotion Agent Skills</b><span>Animaciones y títulos</span></a></li>
