@@ -306,6 +306,23 @@
   .nok b{font-size:1.2rem}.nok span{color:var(--light)}
   .nmodal-box.done .nfield,.nmodal-box.done .nerr,.nmodal-box.done #notifyBtn,.nmodal-box.done .nmodal-note{display:none}
   .nmodal-box.done .nok{display:flex}
+  /* MODAL TRANSFERENCIA */
+  button.pill{font-family:inherit;cursor:pointer}
+  button.pill.ghost{background:transparent}
+  .prod-ctas{flex-wrap:wrap}
+  .tbox{text-align:left;max-height:calc(100vh - 32px);overflow-y:auto}
+  .tbox h3,.tbox .kicker,.tbox .nmodal-sub,.tbox .nmodal-note{text-align:center}
+  .tamount{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-radius:16px;background:rgba(0,99,142,.25);margin-bottom:1rem}
+  .tamount span{color:var(--light);font-size:.9rem}.tamount b{font-size:1.6rem;font-weight:700}
+  .trow{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  .trow span{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .trow b{display:block;font-weight:600;font-size:1rem;margin-top:.15rem;word-break:break-word}
+  .tcopy{flex:0 0 auto;border:1px solid rgba(191,216,227,.3);background:transparent;color:var(--light);font:600 .78rem var(--sans);padding:.45rem .8rem;border-radius:999px;cursor:pointer;transition:.2s}
+  .tcopy:hover{background:rgba(191,216,227,.1)}
+  .tcopy.ok{background:var(--light);color:#0a0a0a;border-color:var(--light)}
+  .tsteps{margin:1.1rem 0 1.2rem;padding:1rem 1.1rem 1rem 2.2rem;border-radius:16px;background:#0a0a0a;border:1px solid var(--line);color:var(--muted);font-size:.88rem;line-height:1.7}
+  .tbox .pill.wa{background:#25D366;color:#06210f;box-shadow:0 8px 30px rgba(37,211,102,.25)}
+  .tbox .pill.wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
   /* CONTACTO */
   .contact{position:relative;padding:9rem 0 7rem;text-align:center;overflow:hidden;border-top:1px solid var(--line)}
   .contact-glow{position:absolute;left:50%;bottom:-30%;transform:translateX(-50%);width:110%;height:90%;
@@ -432,7 +449,7 @@
         <div class="prod-top"><span class="tag">Presets de fotografía</span><span class="price"><s>$19</s> $15.20</span></div>
         <h3>Pack de +300 Presets</h3>
         <p>Los presets que uso en mis propias fotos: un look profesional en un clic y una forma de aprender a editar, viendo qué ajustes cambia cada uno. Archivos .xmp para Lightroom Classic, Lightroom (escritorio) y Camera Raw. Funcionan con RAW y JPG.</p>
-        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/gwokxh" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill ghost sm" href="https://wa.me/593989533689?text=Hola%20Alexander%2C%20quiero%20comprar%20el%20Pack%20de%20%2B300%20Presets" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/gwokxh" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="pill ghost sm transfer-open" data-product="Pack de +300 Presets" data-price="15.20">Transferencia</button></div>
       </div>
     </article>
     <article class="prod" data-cat="sonido">
@@ -446,7 +463,7 @@
         <div class="prod-top"><span class="tag">Efectos de sonido</span><span class="price"><s>$15</s> $12</span></div>
         <h3>Alive: el pack de +1000 sonidos para editores</h3>
         <p><span class="prod-tagline">Haz que cada toma se sienta viva.</span> Más de 1000 efectos de sonido que uso en mis producciones: transiciones, impactos, booms, risers, glitch, ambientes, foley y más. Para DaVinci, Premiere, Final Cut y CapCut. Actualizaciones gratis de por vida.</p>
-        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/cmfhbc" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill ghost sm" href="https://wa.me/593989533689?text=Hola%20Alexander%2C%20quiero%20comprar%20Alive%2C%20el%20pack%20de%20efectos%20de%20sonido" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/cmfhbc" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="pill ghost sm transfer-open" data-product="Alive, pack de +1000 efectos de sonido" data-price="12">Transferencia</button></div>
       </div>
     </article>
     <article class="prod" data-cat="luts">
@@ -462,13 +479,35 @@
         <div class="prod-top"><span class="tag">PowerGrade · DaVinci Resolve</span><span class="price"><s>$25</s> $20</span></div>
         <h3>PowerGrade Alive Films para DaVinci Resolve</h3>
         <p><span class="prod-tagline">El color de mis producciones, en un clic.</span> Un PowerGrade de 11 nodos editables y 12 looks de cine para poner encima. Contraste cinematográfico, tonos de piel naturales y color rico pero equilibrado. Para DaVinci Resolve gratis y Studio, en LOG o Rec.709. Incluye guía de instalación en PDF y actualizaciones gratis.</p>
-        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/powergradealive" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pill ghost sm" href="https://wa.me/593989533689?text=Hola%20Alexander%2C%20quiero%20comprar%20el%20PowerGrade%20Alive%20Films" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div class="prod-ctas"><a class="pill primary sm" href="https://alexanderantamba.gumroad.com/l/powergradealive" target="_blank" rel="noopener">Comprar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="pill ghost sm transfer-open" data-product="PowerGrade Alive Films" data-price="20">Transferencia</button></div>
       </div>
     </article>
   </div>
-  <p class="shop-note">Pago seguro con tarjeta o PayPal · Descarga inmediata · ¿Estás en Ecuador? También puedes pagar por transferencia escribiéndome por WhatsApp.</p>
+  <p class="shop-note">Pago seguro con tarjeta o PayPal · Descarga inmediata · ¿Estás en Ecuador? También puedes pagar por transferencia bancaria.</p>
 </section>
 
+<div class="nmodal" id="transfer" aria-hidden="true">
+  <div class="nmodal-bg" data-tclose></div>
+  <div class="nmodal-box tbox" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+    <button type="button" class="nmodal-x" data-tclose aria-label="Cerrar">×</button>
+    <div class="kicker">Pago en Ecuador</div>
+    <h3 id="tTitle">Pago por <em>transferencia</em></h3>
+    <p class="nmodal-sub" id="tProduct">Producto</p>
+    <div class="tamount"><span>Monto a transferir</span><b id="tPrice">$0</b></div>
+    <div class="trow"><div><span>Banco</span><b>Banco Pichincha</b></div></div>
+    <div class="trow"><div><span>Titular</span><b>Alexander David Antamba Gualacata</b></div><button type="button" class="tcopy" data-copy="Alexander David Antamba Gualacata">Copiar</button></div>
+    <div class="trow"><div><span>Tipo de cuenta</span><b>Ahorros</b></div></div>
+    <div class="trow"><div><span>Número de cuenta</span><b>2204698843</b></div><button type="button" class="tcopy" data-copy="2204698843">Copiar</button></div>
+    <div class="trow" style="border-bottom:0"><div><span>Cédula</span><b>100450037-5</b></div><button type="button" class="tcopy" data-copy="1004500375">Copiar</button></div>
+    <ol class="tsteps">
+      <li>Transfiere el monto exacto a la cuenta.</li>
+      <li>Envíame el comprobante por WhatsApp.</li>
+      <li>Recibes tu enlace de descarga en menos de 24 horas.</li>
+    </ol>
+    <a class="pill wa" id="tWa" href="https://wa.me/593989533689" target="_blank" rel="noopener">Enviar comprobante por WhatsApp</a>
+    <p class="nmodal-note">Solo para pagos desde bancos de Ecuador.</p>
+  </div>
+</div>
 <div class="nmodal" id="notify" aria-hidden="true">
   <div class="nmodal-bg" data-close></div>
   <form class="nmodal-box" id="notifyForm" novalidate>
@@ -564,6 +603,20 @@
   document.querySelectorAll('.shop-filters .chip').forEach(c=>c.addEventListener('click',()=>{
     document.querySelectorAll('.shop-filters .chip').forEach(x=>x.classList.toggle('on',x===c));
     document.querySelectorAll('.prod').forEach(p=>p.classList.toggle('hide',c.dataset.f!=='all'&&p.dataset.cat!==c.dataset.f));
+  }));
+  // Pago por transferencia (Ecuador)
+  const tm=document.getElementById('transfer');
+  const openT=(prod,price)=>{document.getElementById('tProduct').textContent=prod;document.getElementById('tPrice').textContent='$'+price;
+    document.getElementById('tWa').href='https://wa.me/593989533689?text='+encodeURIComponent('Hola Alexander, realicé una transferencia de $'+price+' por '+prod+'. Adjunto el comprobante.');
+    tm.classList.add('open');tm.setAttribute('aria-hidden','false')};
+  const closeT=()=>{tm.classList.remove('open');tm.setAttribute('aria-hidden','true')};
+  document.querySelectorAll('.transfer-open').forEach(b=>b.addEventListener('click',()=>openT(b.dataset.product,b.dataset.price)));
+  tm.querySelectorAll('[data-tclose]').forEach(b=>b.addEventListener('click',closeT));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeT()});
+  const copyFallback=t=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};
+  tm.querySelectorAll('.tcopy').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.copy, ok=()=>{b.textContent='Copiado';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)};
+    try{navigator.clipboard.writeText(t).then(ok,()=>{copyFallback(t);ok()})}catch(e){copyFallback(t);ok()}
   }));
   // Formulario "Avísame": URL de la app web de Google Apps Script (guarda en Google Sheets)
   const NOTIFY_ENDPOINT='https://script.google.com/macros/s/AKfycbxpQoV5sTzfH0BZwGScErhF97kgKmvlfWfd7iP_1fz-jVY3XZTP--mWBAzrXfel60OD/exec';
